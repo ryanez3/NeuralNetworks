@@ -1,0 +1,13 @@
+read_v2.py (StratifiedGroupKFold)
+
+Es un método estándar, probado y sin lógica propia que pueda tener errores.
+Mantiene mejor la proporción de cada clase entre splits.
+No garantiza que las clases pequeñas aparezcan en los tres splits, y puede dejar alguna sin ejemplos en train.
+
+read_v3.py (reparto manual)
+
+Garantiza al menos una señal de cada clase (con 3 o más imágenes) en train, val y test.
+Es más complejo y sin probar con tus datos, y las clases comunes se reparten al azar, con menos equilibrio fino.
+Tener 1 sola señal en val o test no da una evaluación fiable de esa clase. Que la clase aparezca no significa que su métrica sirva.
+
+Para tu caso, usaría read_v3.py. El GTSDB es pequeño y tiene muchas clases con pocos ejemplos, justo donde StratifiedGroupKFold falla (te pasó que quedaban clases sin ningún ejemplo en train). Además, tu train.py ya calcula macro-F1, que penaliza las clases ausentes o mal repartidas.
